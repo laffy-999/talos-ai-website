@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
         <p className="max-w-md font-mono text-sm uppercase">
           This page does not exist.
         </p>
-        <Link className="brutalist-button bg-accent text-on-accent" href="/">
+        <Link className="button" href="/">
           Back to homepage
         </Link>
       </main>

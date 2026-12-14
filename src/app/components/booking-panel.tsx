@@ -1,4 +1,4 @@
-import { CalendarDays } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Dictionary } from "@/i18n/content";
 import type { Locale } from "@/i18n/locales";
 import { BookingEmbed } from "./booking-embed";
@@ -44,44 +44,39 @@ export function BookingPanel({ copy, locale }: { copy: Dictionary["cta"]; locale
   const embedUrl = createEmbedUrl(locale);
 
   return (
-    <div className="grid min-w-0 gap-6">
-      <div className="flex flex-col gap-6 text-on-invert lg:flex-row lg:items-start lg:justify-between">
-        <div className="max-w-xl">
-          <p className="kicker">{copy.bookingKicker}</p>
-          <h3 className="mt-3 text-h3 font-extrabold">{copy.bookingTitle}</h3>
-          <p className="mt-3 text-body font-normal text-on-invert/80">{copy.bookingBody}</p>
-          <div className="mt-6 grid gap-3">
-            <p className="text-body font-normal text-on-invert/80">{copy.sessionMeta}</p>
-            <p className="kicker">
-              Eleftherios Kotsaridis · {copy.founderRole}
-            </p>
-            <p className="text-body font-normal text-on-invert/80">
-              {copy.contactPrompt}{" "}
-              <a className="text-on-invert underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                {contactEmail}
-              </a>
-            </p>
-          </div>
-        </div>
-        {bookingUrl ? (
-          <BookingCta
-            className="brutalist-button shrink-0 justify-center border-accent bg-accent text-on-accent"
-            event="booking_outbound_click"
-            href={bookingUrl}
-            locale={locale}
-            target="_blank"
-          >
-            {copy.openCalendar} <CalendarDays size={18} />
-          </BookingCta>
-        ) : null}
+    <div className="booking-layout">
+      <div>
+        <p className="kicker">{copy.kicker}</p>
+        <h2 className="section-title">{copy.title}</h2>
+        <p className="mt-6 max-w-lg text-lead text-on-invert/80">{copy.sessionMeta}</p>
+        <p className="mt-9 font-medium">Eleftherios Kotsaridis</p>
+        <p className="text-sm text-on-invert/70">{copy.founderRole}</p>
+        <p className="mt-6 text-sm text-on-invert/80">
+          {copy.contactPrompt}{" "}
+          <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
+            {contactEmail}
+          </a>
+        </p>
       </div>
-      {embedUrl ? (
-        <BookingEmbed action={copy.embedAction} notice={copy.embedNotice} src={embedUrl} title={copy.bookingTitle} />
-      ) : (
-        <div className="kicker flex min-h-[220px] items-center justify-center bg-invert p-6 text-center">
-          {copy.bookingMissing}
-        </div>
-      )}
+      <div className="calendar-panel">
+        <h3 className="text-h3 font-medium">{copy.bookingTitle}</h3>
+        {embedUrl && bookingUrl ? (
+          <>
+            <BookingEmbed action={copy.embedAction} notice={copy.embedNotice} src={embedUrl} title={copy.bookingTitle} />
+            <BookingCta
+              className="inline-flex items-center gap-1 text-sm hover:underline"
+              event="booking_outbound_click"
+              href={bookingUrl}
+              locale={locale}
+              target="_blank"
+            >
+              {copy.openCalendar} <ArrowUpRight size={16} aria-hidden />
+            </BookingCta>
+          </>
+        ) : (
+          <p>{copy.bookingMissing}</p>
+        )}
+      </div>
     </div>
   );
 }

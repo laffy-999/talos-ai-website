@@ -41,7 +41,7 @@ export function GET() {
               letterSpacing: "-0.02em",
               lineHeight: 1,
               padding: "8px 20px",
-              background: brandColors.accent,
+              color: brandColors.accent,
               alignSelf: "flex-start",
             }}
           >

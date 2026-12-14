@@ -14,8 +14,8 @@ export function LegalFooter({ locale, path = "" }: { locale: Locale; path?: stri
   ];
 
   return (
-    <footer className="border-t border-rule bg-surface px-[var(--gutter)] py-6 font-mono text-label text-ink">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-rule bg-surface px-[var(--gutter)] py-7 text-sm text-ink">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <Link className="font-extrabold" href={localePath(locale)}>
           Talos AI
         </Link>

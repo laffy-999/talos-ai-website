@@ -1,45 +1,21 @@
 @import "tailwindcss";
 
-/*
- * Design tokens. Every component consumes the generated utilities and never a raw colour value.
- * Warm paper, near-black ink and a fill-only neon accent keep contrast high without losing the
- * existing identity.
- */
 :root {
-  --surface: #f2efe6;
-  --ink: #15181b;
-  --ink-soft: #0e5a60;
-  --accent: #39ff14;
-  --invert: #15181b;
-  --on-accent: var(--ink);
-  --on-invert: var(--surface);
-
-  /* Focus ring, kept independent of --accent so it stays visible on any surface. */
-  --focus-ring: #15181b;
-
-  /* Shared page rhythm and hairline rules. */
-  --section-y: 6rem;
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --rule-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  --rule-width: 1px;
-
-  /* Height of the sticky header. Anchor targets offset by it, so the two must not drift. */
-  --header-height: 2.875rem;
-
-  /* Motion. Every entrance and reveal in the site uses this curve and these distances. */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --reveal-shift: 42px;
-  --reveal-shift-sm: 28px;
-
-  /*
-   * The Google booking calendar is a cross-origin document, so its own styles are untouchable: it
-   * ignores prefers-color-scheme and a color-scheme on the iframe (both verified in a browser).
-   * Inverting it and rotating the hue by 120deg turns its white surface dark and lands its blue
-   * accents on green, which sits with --accent. Text and greys are unaffected by the rotation.
-   * This filters someone else's UI, so recheck it after Google redesigns, and drop the token
-   * rather than double-inverting if they ever ship a dark mode of their own.
-   */
-  --booking-embed-filter: invert(1) hue-rotate(120deg);
+  --surface: #f7f8fa;
+  --paper: #fff;
+  --ink: #101217;
+  --ink-soft: #525966;
+  --accent: #214fff;
+  --accent-deep: #1338c7;
+  --tint: #e9efff;
+  --invert: #101522;
+  --on-invert: #fafbff;
+  --rule-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  --focus-ring: var(--accent);
+  --section-y: clamp(4rem, 8vw, 8rem);
+  --gutter: max(6vw, (100vw - 88rem) / 2);
+  --header-height: clamp(4.5rem, 6vw, 5.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -49,29 +25,26 @@
   --color-rule: var(--rule-color);
   --color-accent: var(--accent);
   --color-invert: var(--invert);
-  --color-on-accent: var(--on-accent);
   --color-on-invert: var(--on-invert);
-
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-
   --text-label: 0.8125rem;
-  --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.14em;
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.55;
-  --text-lead: 1.375rem;
-  --text-lead--line-height: 1.45;
-  --text-h3: 1.5rem;
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.015em;
-  --text-h2: clamp(2rem, 4vw, 3rem);
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.025em;
-  --text-display: clamp(2.75rem, 6vw, 4.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.02em;
+  --text-h3: clamp(1.375rem, 1.85vw, 1.875rem);
+  --text-h3--line-height: 1.18;
+  --text-h3--letter-spacing: -0.04em;
+  --text-display: clamp(2.75rem, 6vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.055em;
+}
 
+html {
+  scroll-padding-top: var(--header-height);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -80,141 +53,324 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-::selection,
-*::selection {
+::selection {
+  color: var(--paper);
+  background: var(--accent-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.surface-invert {
+  --focus-ring: var(--paper);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.4rem;
+  min-height: 3.375rem;
+  border: 1px solid transparent;
+  border-radius: 100vw;
   background: var(--accent);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: background-color 180ms, border-color 180ms;
+}
+
+.button:hover { background: var(--accent-deep); }
+.button svg, .service-index svg { transition: transform 250ms var(--ease-out); }
+.button:hover svg { transform: translate(2px, -2px); }
+
+.button-outline {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
   color: var(--ink);
 }
 
-/* One ring definition for every focusable element, so no control can be missed. */
-*:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
+.button-outline:hover {
+  background: var(--paper);
+  border-color: var(--ink);
 }
 
-/* Sections inverted onto --invert need the ring recoloured, since --focus-ring is near-black. */
-.surface-invert {
-  --focus-ring: var(--accent);
+.button-outline:hover svg { transform: translateY(3px); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--rule-color);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(16px);
 }
 
-/* In-page anchor targets must clear the sticky header. */
-section[id] {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
+.wordmark { width: clamp(5.5rem, 7.6vw, 6.5rem); height: auto; }
+.primary-nav, .languages, .header-actions { display: flex; align-items: center; }
+.primary-nav {
+  gap: clamp(1.75rem, 3vw, 3rem);
+  margin-left: 10vw;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
-/*
- * Scroll reveals. Markup is visible by default and the controller only arms elements that are
- * fully below the fold, so a blocked or failed bundle can never leave content invisible. Stagger
- * comes from --reveal-delay on the individual items.
- */
-[data-reveal][data-reveal-state="hidden"] {
-  opacity: 0;
+.header-actions { gap: clamp(1rem, 2vw, 2rem); }
+.languages { color: var(--ink-soft); font: 500 0.8125rem var(--font-geist-mono), monospace; }
+.languages a { padding: 0.75rem 0.4rem; }
+.languages [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.primary-nav a:hover, .languages a:hover { color: var(--accent); }
+
+.site-header .button {
+  background: var(--ink);
+  padding: 0.625rem 1.125rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+.site-header .button:hover { background: var(--accent); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  min-height: clamp(35rem, 48vw, 48rem);
+  padding-inline: var(--gutter);
+  overflow: clip;
 }
 
-[data-reveal="left"][data-reveal-state="hidden"] {
-  transform: translateX(calc(-1 * var(--reveal-shift)));
-}
-
-[data-reveal="right"][data-reveal-state="hidden"] {
-  transform: translateX(var(--reveal-shift));
-}
-
-[data-reveal="up"][data-reveal-state="hidden"] {
-  transform: translateY(var(--reveal-shift-sm));
-}
-
-[data-reveal][data-reveal-state="visible"] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 620ms var(--ease-out-expo),
-    transform 620ms var(--ease-out-expo);
-  transition-delay: calc(var(--reveal-delay, 0) * 90ms);
-}
-
-/* Above-the-fold entrances. CSS only, so they never depend on hydration. */
-@keyframes enter-rise {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-}
-
-@keyframes enter-slide {
-  from {
-    opacity: 0;
-    transform: translateX(calc(4 * var(--reveal-shift)));
-  }
-}
-
-@keyframes enter-pop {
-  from {
-    opacity: 0;
-    transform: translateY(var(--reveal-shift-sm)) scale(0.92);
-  }
-}
-
-.enter-rise {
-  animation: enter-rise 700ms var(--ease-out-expo) 420ms backwards;
-}
-
-.enter-slide {
-  animation: enter-slide 700ms var(--ease-out-expo) 40ms backwards;
-}
-
-/* Word-by-word headline stagger; --i is the word index. */
-.enter-pop {
-  display: inline-block;
-  animation: enter-pop 520ms var(--ease-out-expo) calc(520ms + var(--i, 0) * 60ms) backwards;
+.hero-copy {
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(3rem, 5vw, 5rem);
 }
 
 .kicker {
-  color: var(--ink-soft);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 550 clamp(0.6875rem, 0.88vw, 0.8125rem)/1.4 var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--accent-deep);
 }
 
-.surface-invert .kicker {
+.kicker::before {
+  content: "";
+  width: 1.35rem;
+  height: 1em;
+  transform: skew(-22deg);
+  margin-left: 0.18em;
+  background: repeating-linear-gradient(90deg, currentColor 0 20%, transparent 20% 40%);
+}
+
+.hero h1 {
+  font-size: min(6.9vw, 6.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  font-weight: 590;
+  margin: 0.3em 0 0.32em -0.045em;
+}
+
+.hero h1:lang(el) { font-size: min(5.95vw, 5.95rem); letter-spacing: -0.055em; line-height: 1.09; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* The registration marks and portrait share a coordinate system, independent of copy height. */
+.portrait {
+  align-self: end;
+  position: relative;
+  width: 108%;
+  aspect-ratio: 1 / 1.055;
+  margin-left: -3%;
+  isolation: isolate;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -15% -22%;
+  background: radial-gradient(var(--rule-color) 0.8px, transparent 1px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 73%);
+}
+
+.dial {
+  position: absolute;
+  width: 105%;
+  top: 1%;
+  left: -2.5%;
   color: var(--accent);
 }
 
+.portrait img {
+  position: absolute;
+  width: 99%;
+  left: 1%;
+  top: 0;
+  filter: contrast(1.06);
+}
 
-.brutalist-button {
-  display: inline-flex;
-  min-height: 3.5rem;
+.orbit { transform-origin: center; animation: turn 2.4s var(--ease-out); }
+@keyframes turn { from { transform: rotate(-35deg); } }
+
+.service-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(1.4rem, 2.35vw, 2.5rem) var(--gutter);
+  border-block: 1px solid var(--rule-color);
+  background: var(--paper);
+}
+
+.service-index li + li { border-left: 1px solid var(--rule-color); }
+.service-index a {
+  display: flex;
   align-items: center;
-  gap: 0.625rem;
-  border: var(--rule-width) solid var(--ink);
-  padding: 0.875rem 1.25rem;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--text-label);
-  font-weight: 500;
-  text-transform: uppercase;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-inline: 3vw;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  letter-spacing: -0.035em;
+  font-weight: 520;
+}
+.service-index li:first-child a { padding-left: 0; }
+.service-index li:last-child a { padding-right: 0; }
+.service-index a:hover, .service-index a:hover svg:last-child { color: var(--accent); }
+.service-index a:hover svg:last-child { transform: translate(3px, 3px); }
+
+.section { padding: var(--section-y) var(--gutter); }
+.section-title {
+  font-size: clamp(2.375rem, 4.1vw, 4.25rem);
+  font-weight: 560;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin-top: 1.4rem;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.brutalist-button:hover {
-  background: var(--ink);
-  color: var(--surface);
+.split, .booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: min(8vw, 8rem);
 }
 
-/* See --booking-embed-filter: recolours the third-party calendar to match the section around it. */
-.booking-embed {
-  filter: var(--booking-embed-filter);
+.problem-visual, .process-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--tint);
+}
+.problem-visual { aspect-ratio: 1.1; }
+.problem-visual img { margin: -20% auto 0; width: 78%; filter: hue-rotate(108deg); }
+.process-visual { aspect-ratio: 1.55; margin-top: 2.25rem; background: var(--accent); }
+.process-visual img { width: 100%; margin-top: 3%; }
+
+.numbered-row {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--rule-color);
+}
+.step-number { color: var(--accent); font: 500 0.875rem/2 var(--font-geist-mono), monospace; }
+.solutions { background: var(--tint); }
+.solution-heading {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+.solution-heading img { transform: scaleX(-1) translateX(-8%); margin-block: -10% -3%; }
+.service-card {
+  background: var(--paper);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 2.75vw, 3rem);
+  scroll-margin-top: 2rem;
+  overflow-wrap: anywhere;
+}
+.service-card:target { outline: 2px solid var(--accent); }
+
+.surface-invert .kicker { color: var(--tint); }
+.calendar-panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.375rem, 3vw, 3rem);
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+  background: color-mix(in srgb, var(--paper) 5%, transparent);
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.booking-layout:has(iframe) { grid-template-columns: 1fr; gap: 3rem; }
+
+/* The external calendar is light-only. Keep its blue controls on a dark background. */
+.booking-embed { filter: invert(1) hue-rotate(180deg); }
+
+[data-reveal-state="hidden"] { opacity: 0; transform: translateY(24px); }
+[data-reveal-state="visible"] {
+  transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  .hero-actions .button { font-size: 0.875rem; padding-inline: 1rem; gap: 0.5rem; }
+  .primary-nav { margin-left: 4vw; }
+  .service-index a { padding-inline: 2vw; }
+}
+
+@media (max-width: 899px) {
+  :root { --header-height: 4.25rem; }
+  .primary-nav { display: none; }
+  .hero, .split, .booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding: 3rem 0 0; }
+  .hero h1 { font-size: min(12.75vw, 5.5rem); }
+  .hero h1:lang(el) { font-size: min(11.25vw, 5rem); }
+  .hero-actions { margin-top: 1.5rem; }
+  .portrait { width: min(100%, 30rem); margin: 2rem auto 0; aspect-ratio: 1.18; }
+  .service-index { grid-template-columns: 1fr; padding-block: 0; }
+  .service-index li + li { border-left: none; border-top: 1px solid var(--rule-color); }
+  .service-index a { padding: 1.25rem 0; font-size: 1.125rem; }
+  .problem-visual { order: 1; }
+  .problem-visual, .process-visual { width: min(100%, 30rem); margin-inline: auto; }
+  .solution-heading { grid-template-columns: 1fr; margin-bottom: 2rem; }
+  .solution-heading img { width: min(70%, 22rem); margin: 1rem 0 0 auto; }
+  .service-card h3 { margin-top: 1.5rem; }
+  .section-title { max-width: 18ch; }
+}
+
+@media (max-width: 550px) {
+  .wordmark { width: 4.5rem; }
+  .languages { font-size: 0.75rem; }
+  .languages a { padding-inline: 0.3rem; }
+  .header-actions { gap: 0.6rem; }
+  .site-header .button { padding: 0.5rem 0.875rem; font-size: 0.8125rem; gap: 0.375rem; min-height: 2.5rem; }
+  .hero-actions { gap: 0.5rem; }
+  .hero-actions .button { padding: 0.75rem 0.8rem; min-height: 3rem; font-size: 0.8125rem; gap: 0.35rem; }
+  .hero-actions .button-outline { border: none; padding-inline: 0; }
+  .calendar-panel:has(iframe) { padding-inline: 0; border: 0; background: transparent; }
+  .hero-copy { padding-top: 2.5rem; }
+  .hero h1 { margin-block: 0.45em; }
+  .numbered-row { grid-template-columns: 2rem 1fr; }
+  .section-title { font-size: 9vw; }
+}
+
+@media (max-width: 374px) {
+  .site-header .button svg { display: none; }
+  .hero-actions .button { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

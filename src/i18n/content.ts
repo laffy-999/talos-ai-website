@@ -12,17 +12,14 @@ export type Dictionary = {
     bookAudit: string;
   };
   hero: {
-    words: string[];
-    highlight: string;
-    subtitle: string[];
+    kicker: string;
+    lines: [string, string, string];
+    subtitle: string;
     imageAlt: string;
-    labels: string[];
   };
   problem: {
     kicker: string;
-    titleBefore: string;
-    highlight: string;
-    note: string;
+    title: string;
     points: string[];
     imageAlt: string;
   };
@@ -41,14 +38,10 @@ export type Dictionary = {
   cta: {
     kicker: string;
     title: string;
-    body: string;
-    bullets: string[];
     sessionMeta: string;
     founderRole: string;
     contactPrompt: string;
-    bookingKicker: string;
     bookingTitle: string;
-    bookingBody: string;
     openCalendar: string;
     bookingMissing: string;
     embedNotice: string;
@@ -72,44 +65,41 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       problem: "Problem",
-      solution: "Solution",
+      solution: "Solutions",
       process: "Process",
-      book: "Book",
-      inspect: "Inspect the system",
-      bookAudit: "Book a strategic session",
+      book: "Book a call",
+      inspect: "Explore solutions",
+      bookAudit: "Book a strategy call",
     },
     hero: {
-      words: ["AI", "Agents", "built", "for"],
-      highlight: "your business",
-      subtitle: ["Automate", "repetitive", "business", "tasks", "and", "scale."],
+      kicker: "AI automation agency",
+      lines: ["AI agents", "built for", "your business."],
+      subtitle: "We build AI agents that follow up on leads, answer customer questions and keep your tools in sync.",
       imageAlt: "Black-and-white portrait of a humanoid robot",
-      labels: ["Agentic Design", "System Thinking", "Automation Perfection"],
     },
     problem: {
       kicker: "Problem",
-      titleBefore: "You, stuck being the",
-      highlight: "bottleneck",
-      note: "Every manual handoff taxes growth.",
+      title: "Where does your team lose time?",
       points: [
         "Hours lost to tasks that should take minutes",
         "Leads going cold from slow follow-up",
         "Data scattered across five tools that don't talk to each other",
       ],
-      imageAlt: "Black-and-white robot leg leaking bright green fluid",
+      imageAlt: "Blue fluid leaking from a robotic leg",
     },
     solution: {
-      kicker: "Solution",
-      title: "Talos builds the automation layer between people, tools, and decisions.",
+      kicker: "Solutions",
+      title: "What can an AI agent take off your plate?",
       blocks: [
-        ["Find the leaks", "Slow follow-ups, manual data entry, busywork nobody has time for."],
-        ["Fix it with AI", "We build a system around how your business actually runs."],
-        ["Runs on its own", "Less busywork, fewer dropped balls, more time to grow."],
+        ["Lead management", "An inquiry comes in. Your agent checks the details, updates your CRM and drafts a personal reply for your team to review."],
+        ["Customer support", "Your agent answers routine questions using your documentation. For complex cases, it hands your team the conversation and a summary."],
+        ["Internal workflows", "Your agent reads incoming documents, transfers the data into your tools and flags missing details for review."],
       ],
       imageAlt: "Black-and-white robotic hand pointing at a bright spark",
     },
     process: {
       kicker: "Process",
-      title: "A practical delivery path, built around real operational evidence.",
+      title: "From first call to working system.",
       cards: [
         ["01", "Audit", "Find the operational bottlenecks worth automating first."],
         ["02", "Workflow Map", "Define inputs, approvals, edge cases, and human fallback points."],
@@ -120,18 +110,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     cta: {
       kicker: "Next step",
-      title: "Book a strategic session",
-      body: "Let's discover together your opportunities for applied autonomous systems.",
-      bullets: ["No fake AI roadmap", "Concrete workflow target", "Google Calendar booking"],
+      title: "Book a strategy call.",
       sessionMeta:
-        "60 minutes. You leave with one mapped workflow and an honest read on whether automating it is worth the effort.",
+        "In 60 minutes, we’ll map one of your workflows and assess whether automating it is worth the investment.",
       founderRole: "Founder, Talos AI - Thessaloniki",
       contactPrompt: "Not ready to book? Email me directly:",
-      bookingKicker: "Calendar ready",
-      bookingTitle: "Choose your time.",
-      bookingBody:
-        "Pick a strategic session slot in the calendar below. Booking details and qualification questions are handled directly by Google Calendar.",
-      openCalendar: "Open booking calendar",
+      bookingTitle: "Choose a time",
+      openCalendar: "Open in Google Calendar",
       bookingMissing: "Add NEXT_PUBLIC_BOOKING_URL to enable the Google Calendar booking page.",
       embedNotice:
         "The calendar is hosted by Google. Loading it sends your IP address to Google and lets Google set its own cookie, so it stays unloaded until you ask for it.",
@@ -155,70 +140,62 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       problem: "Problem",
-      solution: "Lösung",
+      solution: "Lösungen",
       process: "Ablauf",
-      book: "Buchen",
-      inspect: "System ansehen",
-      bookAudit: "Strategische Session buchen",
+      book: "Termin buchen",
+      inspect: "Lösungen ansehen",
+      bookAudit: "Erstgespräch buchen",
     },
     hero: {
-      words: ["KI", "Agenten", "gebaut", "für"],
-      highlight: "dein Unternehmen",
-      subtitle: ["Automatisiere", "wiederkehrende", "Unternehmensaufgaben", "und", "skaliere."],
+      kicker: "Agentur für KI-Automation",
+      lines: ["KI-Agenten", "für dein", "Unternehmen."],
+      subtitle: "Wir entwickeln KI-Agenten, die Anfragen bearbeiten, Kundenfragen beantworten und deine Systeme verbinden.",
       imageAlt: "Schwarz-Weiß-Porträt eines humanoiden Roboters",
-      labels: ["Agentic Design", "Systemdenken", "Automation Perfektion"],
     },
     problem: {
       kicker: "Problem",
-      titleBefore: "Manuelle Arbeit",
-      highlight: "bremst Wachstum",
-      note: "Jede manuelle Übergabe bremst Wachstum.",
+      title: "Wo verliert dein Team Zeit?",
       points: [
         "Stunden gehen für Aufgaben verloren, die Minuten dauern sollten",
         "Leads werden kalt, weil Follow-ups zu langsam sind",
         "Daten liegen in fünf Tools, die nicht miteinander sprechen",
       ],
-      imageAlt: "Schwarz-Weiß-Roboterbein, aus dem grelle grüne Flüssigkeit austritt",
+      imageAlt: "Blaue Flüssigkeit tropft aus einem Roboterbein",
     },
     solution: {
-      kicker: "Lösung",
-      title: "Talos baut die Automationsschicht zwischen Menschen, Tools und Entscheidungen.",
+      kicker: "Lösungen",
+      title: "Was kann dir ein KI‑Agent abnehmen?",
       blocks: [
-        ["Leaks finden", "Langsame Follow-ups, manuelle Dateneingabe und Busywork, für die niemand Zeit hat."],
-        ["Mit KI beheben", "Wir bauen ein System um die Art, wie dein Business wirklich arbeitet."],
-        ["Läuft selbstständig", "Weniger Busywork, weniger verlorene Chancen, mehr Zeit für Wachstum."],
+        ["Lead-Management", "Eine Anfrage kommt rein. Dein Agent prüft die Angaben, aktualisiert dein CRM und entwirft eine persönliche Antwort zur Freigabe."],
+        ["Kundensupport", "Dein Agent nutzt deine Dokumentation, um häufige Fragen zu beantworten. Bei komplexen Fällen übergibt er den Verlauf samt Zusammenfassung an dein Team."],
+        ["Interne Abläufe", "Dein Agent liest eingehende Dokumente aus, überträgt die Daten in deine Systeme und markiert fehlende Angaben zur Prüfung."],
       ],
       imageAlt: "Schwarz-Weiß-Roboterhand, die auf einen hellen Funken zeigt",
     },
     process: {
       kicker: "Ablauf",
-      title: "Ein praktischer Lieferprozess, gebaut auf echten operativen Erkenntnissen.",
+      title: "Vom Erstgespräch zum laufenden System.",
       cards: [
-        ["01", "Audit", "Wir finden zuerst die operativen Engpässe, die Automation wirklich wert sind."],
-        ["02", "Workflow Map", "Inputs, Freigaben, Sonderfälle und menschliche Fallbacks werden definiert."],
-        ["03", "Prototyp", "Eine nutzbare Automation wird schnell gebaut und gegen echte Arbeit getestet."],
-        ["04", "Deployment", "Das System wird überwacht, verbessert und für wiederholbare Nutzung dokumentiert."],
+        ["01", "Analyse", "Wir finden heraus, bei welchen Aufgaben sich Automatisierung für dich lohnt."],
+        ["02", "Ablauf planen", "Gemeinsam legen wir Datenquellen, Freigaben und Ausnahmen fest. Wo muss ein Mensch entscheiden?"],
+        ["03", "Prototyp testen", "Wir bauen eine erste Version und testen sie mit echten Fällen aus deinem Alltag."],
+        ["04", "In Betrieb nehmen", "Wir begleiten den Start, prüfen die Ergebnisse und dokumentieren den Ablauf für dein Team."],
       ],
       imageAlt: "Schwarz-Weiß-Roboter im Sprint",
     },
     cta: {
       kicker: "Nächster Schritt",
-      title: "Strategische Session buchen",
-      body: "Lass uns gemeinsam deine Chancen für angewandte autonome Systeme entdecken.",
-      bullets: ["Keine Fake-KI-Roadmap", "Konkretes Workflow-Ziel", "Buchung über Google Calendar"],
+      title: "Erstgespräch buchen.",
       sessionMeta:
-        "60 Minuten. Du gehst mit einem konkret gemappten Workflow raus und mit einer ehrlichen Einschätzung, ob sich die Automation lohnt.",
+        "In 60 Minuten nehmen wir einen deiner Arbeitsabläufe unter die Lupe. Danach weißt du, ob sich eine Automatisierung lohnt.",
       founderRole: "Gründer, Talos AI - Thessaloniki",
       contactPrompt: "Noch nicht so weit? Schreib mir direkt:",
-      bookingKicker: "Kalender bereit",
-      bookingTitle: "Wähle deinen Termin.",
-      bookingBody:
-        "Wähle unten im Kalender einen Slot für die strategische Session. Buchungsdetails und Qualifizierungsfragen werden direkt von Google Calendar verarbeitet.",
-      openCalendar: "Booking-Kalender öffnen",
+      bookingTitle: "Termin auswählen",
+      openCalendar: "In Google Kalender öffnen",
       bookingMissing: "Füge NEXT_PUBLIC_BOOKING_URL hinzu, um die Google Calendar Buchungsseite zu aktivieren.",
       embedNotice:
         "Der Kalender wird von Google gehostet. Beim Laden geht deine IP-Adresse an Google und Google kann ein eigenes Cookie setzen. Deshalb bleibt er ungeladen, bis du ihn anforderst.",
-      embedAction: "Booking-Kalender laden",
+      embedAction: "Kalender laden",
     },
     footer: {
       links: ["Impressum", "Datenschutz", "Nutzungsbedingungen"],
@@ -238,44 +215,41 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     nav: {
       problem: "Πρόβλημα",
-      solution: "Λύση",
+      solution: "Λύσεις",
       process: "Διαδικασία",
-      book: "Κράτηση",
-      inspect: "Δες το σύστημα",
-      bookAudit: "Κλείσε audit",
+      book: "Ραντεβού",
+      inspect: "Δες τις λύσεις",
+      bookAudit: "Κλείσε συνάντηση",
     },
     hero: {
-      words: ["AI", "Agents", "χτισμένοι", "για"],
-      highlight: "την επιχείρηση σου",
-      subtitle: ["Αυτοματοποίησε", "επαναλαμβανόμενες", "εργασίες", "και", "κλιμάκωσε."],
+      kicker: "Αυτοματισμοί με AI",
+      lines: ["AI agents", "για την", "επιχείρησή σου."],
+      subtitle: "Φτιάχνουμε AI agents που διαχειρίζονται αιτήματα, απαντούν σε ερωτήσεις πελατών και συνδέουν τα συστήματά σου.",
       imageAlt: "Ασπρόμαυρο πορτρέτο ανθρωποειδούς ρομπότ",
-      labels: ["Agentic Design", "System Thinking", "Automation Perfection"],
     },
     problem: {
       kicker: "Πρόβλημα",
-      titleBefore: "Εσύ, κολλημένος ως",
-      highlight: "bottleneck",
-      note: "Κάθε χειροκίνητο handoff κοστίζει ανάπτυξη.",
+      title: "Πού χάνει χρόνο η ομάδα σου;",
       points: [
         "Ώρες χάνονται σε εργασίες που θα έπρεπε να παίρνουν λεπτά",
         "Τα leads κρυώνουν από αργό follow-up",
         "Τα δεδομένα είναι σκορπισμένα σε πέντε εργαλεία που δεν μιλάνε μεταξύ τους",
       ],
-      imageAlt: "Ασπρόμαυρο πόδι ρομπότ από το οποίο διαρρέει έντονο πράσινο υγρό",
+      imageAlt: "Μπλε υγρό στάζει από ένα ρομποτικό πόδι",
     },
     solution: {
-      kicker: "Λύση",
-      title: "Η Talos χτίζει το layer αυτοματισμού ανάμεσα σε ανθρώπους, εργαλεία και αποφάσεις.",
+      kicker: "Λύσεις",
+      title: "Τι μπορεί να αναλάβει ένας AI agent;",
       blocks: [
-        ["Βρίσκουμε τις διαρροές", "Αργά follow-ups, χειροκίνητη εισαγωγή δεδομένων και busywork που κανείς δεν προλαβαίνει."],
-        ["Το λύνουμε με AI", "Χτίζουμε σύστημα γύρω από τον τρόπο που λειτουργεί πραγματικά η επιχείρηση σου."],
-        ["Τρέχει μόνο του", "Λιγότερη χειροκίνητη δουλειά, λιγότερες χαμένες ευκαιρίες, περισσότερος χρόνος για ανάπτυξη."],
+        ["Διαχείριση leads", "Μόλις φτάσει ένα αίτημα, ο agent ελέγχει τα στοιχεία, ενημερώνει το CRM και ετοιμάζει μια προσωπική απάντηση για έγκριση."],
+        ["Υποστήριξη πελατών", "Ο agent αντλεί απαντήσεις από την τεκμηρίωσή σου. Για σύνθετα θέματα, παραδίδει στην ομάδα σου το ιστορικό και μια σύνοψη."],
+        ["Εσωτερικές ροές", "Ο agent διαβάζει τα εισερχόμενα έγγραφα, μεταφέρει τα δεδομένα στα συστήματά σου και επισημαίνει ό,τι λείπει."],
       ],
       imageAlt: "Ασπρόμαυρο χέρι ρομπότ που δείχνει μια φωτεινή σπίθα",
     },
     process: {
       kicker: "Διαδικασία",
-      title: "Μια πρακτική διαδικασία παράδοσης, βασισμένη σε πραγματικά λειτουργικά δεδομένα.",
+      title: "Από την πρώτη συζήτηση στην πράξη.",
       cards: [
         ["01", "Audit", "Βρίσκουμε πρώτα τα bottlenecks που αξίζει πραγματικά να αυτοματοποιηθούν."],
         ["02", "Workflow Map", "Ορίζουμε inputs, εγκρίσεις, edge cases και σημεία ανθρώπινης παρέμβασης."],
@@ -286,22 +260,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     cta: {
       kicker: "Επόμενο βήμα",
-      title: "Κλείσε Strategic Session",
-      body: "Ας ανακαλύψουμε μαζί τις ευκαιρίες σου για εφαρμοσμένα autonomous systems.",
-      bullets: ["Όχι fake AI roadmap", "Συγκεκριμένος workflow στόχος", "Booking με Google Calendar"],
+      title: "Κλείσε συνάντηση.",
       sessionMeta:
-        "60 λεπτά. Φεύγεις με έναν χαρτογραφημένο workflow και μια ειλικρινή εκτίμηση για το αν αξίζει να αυτοματοποιηθεί.",
+        "Σε 60 λεπτά θα χαρτογραφήσουμε μία διαδικασία της επιχείρησής σου και θα δούμε αν αξίζει να την αυτοματοποιήσεις.",
       founderRole: "Ιδρυτής, Talos AI - Θεσσαλονίκη",
       contactPrompt: "Δεν είσαι έτοιμος για κράτηση; Γράψε μου απευθείας:",
-      bookingKicker: "Calendar ready",
-      bookingTitle: "Διάλεξε την ώρα σου.",
-      bookingBody:
-        "Διάλεξε παρακάτω στο calendar ένα slot για strategic session. Τα booking details και τα qualification questions τα χειρίζεται απευθείας το Google Calendar.",
-      openCalendar: "Άνοιγμα booking calendar",
+      bookingTitle: "Διάλεξε ώρα",
+      openCalendar: "Άνοιγμα στο Google Calendar",
       bookingMissing: "Πρόσθεσε NEXT_PUBLIC_BOOKING_URL για να ενεργοποιηθεί η σελίδα booking του Google Calendar.",
       embedNotice:
-        "Το calendar φιλοξενείται από την Google. Η φόρτωσή του στέλνει τη διεύθυνση IP σου στην Google και επιτρέπει στην Google να θέσει δικό της cookie, γι' αυτό παραμένει αφόρτωτο μέχρι να το ζητήσεις.",
-      embedAction: "Φόρτωση booking calendar",
+        "Το ημερολόγιο φιλοξενείται από την Google. Αν το φορτώσεις, η Google θα λάβει τη διεύθυνση IP σου και μπορεί να αποθηκεύσει ένα cookie στη συσκευή σου.",
+      embedAction: "Φόρτωση ημερολογίου",
     },
     footer: {
       links: ["Impressum", "Πολιτική απορρήτου", "Όροι χρήσης"],

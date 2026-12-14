@@ -21,10 +21,10 @@ export function BookingEmbed({
 
   if (!requested) {
     return (
-      <div className="flex flex-col items-center gap-8 border border-accent bg-invert px-6 py-16 text-center">
-        <p className="max-w-xl text-body font-normal text-on-invert/80">{notice}</p>
+      <div className="flex flex-col items-start gap-7">
+        <p className="max-w-xl leading-relaxed text-on-invert/75">{notice}</p>
         <button
-          className="brutalist-button justify-center border-accent bg-accent text-on-accent"
+          className="button"
           onClick={() => setRequested(true)}
           type="button"
         >
@@ -36,7 +36,7 @@ export function BookingEmbed({
 
   return (
     // Google stacks the picker below ~600px of iframe width (~1225px tall) and goes side-by-side above it (~725px tall).
-    <div className="h-[1240px] overflow-hidden border border-accent bg-invert min-[700px]:h-[740px]">
+    <div className="h-[1240px] overflow-hidden rounded-xl bg-invert @min-[610px]:h-[740px]">
       <iframe className="booking-embed h-full w-full border-0" src={src} title={title} />
     </div>
   );
