@@ -315,9 +315,55 @@ body {
 /* The external calendar is light-only. Keep its blue controls on a dark background. */
 .booking-embed { filter: invert(1) hue-rotate(180deg); }
 
-[data-reveal-state="hidden"] { opacity: 0; transform: translateY(24px); }
-[data-reveal-state="visible"] {
-  transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
+/* Only artwork stretches. The short transition eases scroll impulses back to rest. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-stretch] {
+    scale: calc(1 - var(--stretch, 0) * 0.4) calc(1 + var(--stretch, 0));
+    transition: scale 180ms ease-out;
+  }
+
+  /* The portrait is the timeline, so moving either layer can't move its own scroll range. */
+  @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+    .portrait {
+      view-timeline-name: --portrait;
+      view-timeline-inset: 0;
+    }
+    .portrait img, .dial {
+      animation: portrait-depth linear both;
+      animation-timeline: --portrait;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    .dial { animation-name: dial-depth; }
+
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view(block 0px);
+    }
+    .solution-heading img {
+      animation: reach linear both;
+      animation-timeline: view(block 0px);
+    }
+  }
+}
+
+@keyframes portrait-depth {
+  to { translate: 0 12%; }
+}
+
+@keyframes dial-depth {
+  to { translate: 0 24%; rotate: 36deg; scale: 0.87; }
+}
+
+@keyframes reveal {
+  0% { opacity: 0.25; translate: 0 2.5rem; }
+  22%, 78% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0.25; translate: 0 -2rem; }
+}
+
+@keyframes reach {
+  0% { translate: 14% 0; }
+  45%, 60% { translate: 0 0; }
+  100% { translate: 9% 0; }
 }
 
 @media (min-width: 900px) and (max-width: 1100px) {

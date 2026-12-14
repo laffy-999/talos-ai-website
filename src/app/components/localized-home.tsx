@@ -12,6 +12,7 @@ import { BookingCta } from "./booking-cta";
 import { BookingViewBeacon } from "./booking-view-beacon";
 import { BookingPanel } from "./booking-panel";
 import { LegalFooter } from "./legal-footer";
+import { ScrollMotion } from "./scroll-motion";
 
 const services = [
   { id: "leads", Icon: UsersRound },
@@ -27,6 +28,7 @@ export function LocalizedHome({ locale }: { locale: Locale }) {
       <a className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-40 focus-visible:bg-surface focus-visible:p-3" href="#main-content">
         {t.a11y.skipToContent}
       </a>
+      <ScrollMotion />
       <Header locale={locale} t={t} />
       <main id="main-content" className="overflow-x-clip">
         <section id="top" className="hero">
@@ -63,10 +65,10 @@ export function LocalizedHome({ locale }: { locale: Locale }) {
         </ul>
 
         <section id="problem" className="section split">
-          <div className="problem-visual" data-reveal="up">
-            <Image src={problemImage} alt={t.problem.imageAlt} sizes="(min-width: 900px) 36vw, 75vw" />
+          <div className="problem-visual" data-reveal>
+            <Image data-stretch src={problemImage} alt={t.problem.imageAlt} sizes="(min-width: 900px) 36vw, 75vw" />
           </div>
-          <div data-reveal="up">
+          <div data-reveal>
             <SectionHeading section={t.problem} />
             <ul className="mt-9">
               {t.problem.points.map((point, index) => (
@@ -80,15 +82,15 @@ export function LocalizedHome({ locale }: { locale: Locale }) {
         </section>
 
         <section id="solution" className="section solutions">
-          <div className="solution-heading" data-reveal="up">
+          <div className="solution-heading" data-reveal>
             <SectionHeading section={t.solution} />
-            <Image src={solutionImage} alt={t.solution.imageAlt} sizes="(min-width: 900px) 40vw, 65vw" />
+            <Image data-stretch src={solutionImage} alt={t.solution.imageAlt} sizes="(min-width: 900px) 40vw, 65vw" />
           </div>
           <ul className="grid gap-4 md:grid-cols-3">
             {services.map(({ id, Icon }, i) => {
               const [title, body] = t.solution.blocks[i];
               return (
-                <li key={id} id={id} className="service-card" data-reveal="up">
+                <li key={id} id={id} className="service-card" data-reveal>
                   <Icon className="text-accent" size={34} strokeWidth={1.5} aria-hidden />
                   <h3 className="mt-10 text-h3 font-medium">{title}</h3>
                   <p className="mt-4 leading-relaxed text-ink-soft">{body}</p>
@@ -99,15 +101,15 @@ export function LocalizedHome({ locale }: { locale: Locale }) {
         </section>
 
         <section id="process" className="section split">
-          <div data-reveal="up">
+          <div data-reveal>
             <SectionHeading section={t.process} />
             <div className="process-visual">
-              <Image src={processImage} alt={t.process.imageAlt} sizes="(min-width: 900px) 35vw, 75vw" />
+              <Image data-stretch src={processImage} alt={t.process.imageAlt} sizes="(min-width: 900px) 35vw, 75vw" />
             </div>
           </div>
           <ol>
             {t.process.cards.map(([step, title, text]) => (
-              <li key={step} className="numbered-row" data-reveal="up">
+              <li key={step} className="numbered-row" data-reveal>
                 <span className="step-number">{step}</span>
                 <div>
                   <h3 className="text-h3 font-medium">{title}</h3>
@@ -142,7 +144,7 @@ function Portrait({ alt }: { alt: string }) {
           <circle cx="488" cy="488" r="5" fill="currentColor" />
         </g>
       </svg>
-      <Image src={heroImage} alt={alt} preload sizes="(min-width: 1600px) 700px, (min-width: 900px) 46vw, 95vw" />
+      <Image data-stretch src={heroImage} alt={alt} preload sizes="(min-width: 1600px) 700px, (min-width: 900px) 46vw, 95vw" />
     </div>
   );
 }
