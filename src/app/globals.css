@@ -315,13 +315,7 @@ body {
 /* The external calendar is light-only. Keep its blue controls on a dark background. */
 .booking-embed { filter: invert(1) hue-rotate(180deg); }
 
-/* Only artwork stretches. The short transition eases scroll impulses back to rest. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-stretch] {
-    scale: calc(1 - var(--stretch, 0) * 0.4) calc(1 + var(--stretch, 0));
-    transition: scale 180ms ease-out;
-  }
-
   /* The portrait is the timeline, so moving either layer can't move its own scroll range. */
   @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
     .portrait {
